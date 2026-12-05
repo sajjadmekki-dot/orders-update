@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="الأوردرات">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>var APPV="4.67";(function(){try{if(window.Android&&Android.getUpdateHtml&&!window.__upd){var h=Android.getUpdateHtml();if(h&&h.length>50000){var m=/var APPV="([\d.]+)"/.exec(h);if(m){var a=m[1].split(".").map(Number),b=APPV.split("."),n=0,i,x,y;for(i=0;i<4;i++){x=a[i]||0;y=Number(b[i])||0;if(x!==y){n=x>y?1:-1;break}}
+<script>var APPV="4.68";(function(){try{if(window.Android&&Android.getUpdateHtml&&!window.__upd){var h=Android.getUpdateHtml();if(h&&h.length>50000){var m=/var APPV="([\d.]+)"/.exec(h);if(m){var a=m[1].split(".").map(Number),b=APPV.split("."),n=0,i,x,y;for(i=0;i<4;i++){x=a[i]||0;y=Number(b[i])||0;if(x!==y){n=x>y?1:-1;break}}
 if(n>0){window.__upd=1;setTimeout(function(){document.open();document.write(h);document.close()},0)}}}}}catch(e){}})();</script>
 <script>(function(){var t="dark";try{t=localStorage.getItem("theme_v1")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
 <style>
@@ -780,6 +780,14 @@ input,select,textarea{font-size:.95rem!important}
 :root[data-skin="graphite"]{--dkh1:44,44,50;--dkh2:22,22,26}
 :root[data-skin="sunset"]{--dkh1:80,40,14;--dkh2:36,18,8}
 :root[data-theme="dark"] .pgcode b{color:var(--a1)}
+.zhpg{margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:16px;background:var(--soft)}
+.zhpgh{font-weight:700;margin-bottom:4px}
+.zhrow{margin-top:10px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.zhrt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.zhcode{direction:ltr;font-family:ui-monospace,Menlo,monospace!important;letter-spacing:.1em;color:var(--a3);font-size:.78rem!important;background:var(--soft);border-radius:8px;padding:2px 8px}
+.zhrow input{direction:ltr;text-align:left;font-size:.7rem!important;margin-top:6px}
+.zhrow button{margin-top:6px}
+:root[data-theme="dark"] .zhcode{color:var(--a1)}
 </style>
 </head>
 <body>
@@ -879,7 +887,7 @@ input,select,textarea{font-size:.95rem!important}
 </div>
 <div id="tierbox"></div>
 <div id="klistbox"></div>
-<div class="hint" style="text-align:center;margin:14px 0 4px">رقم النسخة: 4.67</div>
+<div class="hint" style="text-align:center;margin:14px 0 4px">رقم النسخة: 4.68</div>
 </section>
 
 <section id="s-new" class="tab" hidden>
@@ -1082,7 +1090,8 @@ input,select,textarea{font-size:.95rem!important}
 <div id="zjmsg" class="hint" style="margin-top:8px;white-space:pre-wrap"></div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd,#d8e2f0)"><h3 style="font-size:1rem;margin:0 0 6px">⚡ تحديث مباشر (بدون ضغط تحديث)</h3>
 <div class="hint">ولّد رابط والصقه في زاجل بخانة «رابط التحديثات». أي تغيير حالة بزاجل يوصل التطبيق ويتحدّث الطلب لحاله.</div>
 <button class="primary" id="zhgen" style="margin-top:8px">توليد رابط التحديث المباشر</button>
-<div id="zhbox" hidden><input id="zhurl" readonly style="direction:ltr;text-align:left;font-size:.75rem;margin-top:8px"><button class="second" id="zhcopy">نسخ الرابط</button>
+<div id="zhbox" hidden><div class="hint" style="margin-top:8px">الرابط العام (لكل البيجات):</div><input id="zhurl" readonly style="direction:ltr;text-align:left;font-size:.75rem;margin-top:4px"><button class="second" id="zhcopy">نسخ الرابط العام</button>
+<div class="zhpg"><div class="zhpgh">🔗 رابط خاص لكل بيج</div><div class="hint">إذا عندك حساب زاجل لكل بيج (أو زاجل يقبل أكثر من رابط)، انسخ رابط البيج والصقه بحسابها. التحديثات اللي توصل عليه تتطابق بس ويا طلبات هذيك البيج.</div><div id="zhpglist"></div></div>
 <button class="second" id="zhrules">نسخ قواعد Firebase</button><button class="second" id="zhpull">فحص الوارد الآن</button><button class="ghost" id="zhoff">إيقاف وحذف الرابط</button></div>
 <div id="zhmsg" class="hint" style="margin-top:8px;white-space:pre-wrap"></div></div></div></div><div data-p="bk" hidden><h3>النسخة الاحتياطية</h3>
 <div class="card">
@@ -3878,6 +3887,7 @@ function zhTok(){try{return localStorage.getItem(ZH)||""}catch(e){return ""}}
 function zhMsg(t){var e=$("zhmsg");if(e)e.textContent=t}
 function zhProv(){if(!window.__cfgGet)return null;var c=window.__cfgGet();if(!c)return null;if(!_zhp||_zhp.__u!==c.databaseURL+c.email+c.password){_zhp=window.__fbp(c);_zhp.__u=c.databaseURL+c.email+c.password}return _zhp}
 function zhUrl(){var c=window.__cfgGet?window.__cfgGet():null,t=zhTok();return c&&t?c.databaseURL.replace(/\/+$/,"")+"/zajel_inbox/"+t+".json":""}
+function zhPgUrl(p){var c=window.__cfgGet?window.__cfgGet():null,t=zhTok();return c&&t&&p?c.databaseURL.replace(/\/+$/,"")+"/zajel_inbox/"+t+"-"+p.id+".json":""}
 function zhRules(){return '"zajel_inbox": {\n  "$tok": {\n    ".read": "auth != null",\n    ".write": "auth != null",\n    "$id": { ".write": "!data.exists() && newData.exists() && $tok.length >= 20" }\n  }\n}'}
 function zhShip(b){if(!b||typeof b!=="object")return null;
   var c=[b.shipment,b.data&&b.data.shipment,b.data,b.payload&&b.payload.shipment,b.payload,b.object,b],i,x;
@@ -3891,31 +3901,39 @@ function zhShips(b){if(!b||typeof b!=="object")return [];
 function zhNormStatus(sh,b){if(sh.status&&typeof sh.status==="object"){var k=sh.status.code||sh.status.key||sh.status.name;sh=Object.assign({},sh,{status:k,status_label:sh.status.label||sh.status.name_ar||sh.status.name||sh.status_label})}
   else if(!sh.status&&b&&(b.status||b.new_status)){sh=Object.assign({},sh,{status:b.new_status||b.status})}
   return sh}
+function zhBoxes(tok){var L=[{k:tok,pg:null}];(pages||[]).forEach(function(p){L.push({k:tok+"-"+p.id,pg:p.id})});return L}
 async function zhPull(silent){
-  if(_zhbusy)return 0;var tok=zhTok(),pv=zhProv();if(!tok||!pv)return 0;_zhbusy=true;var n=0,del=0,keep=0,bad=0;
-  try{var t=await pv.tokenFn(),base=pv.base+"/zajel_inbox/"+tok;
-    var r=await fetch(base+".json?auth="+encodeURIComponent(t));if(!r.ok){if(!silent)zhMsg("⚠️ تعذّر قراءة الوارد (http "+r.status+") — تأكد من قواعد Firebase");return 0}
-    var d=await r.json();if(!d||typeof d!=="object"){if(!silent)zhMsg("لا يوجد وارد جديد");return 0}
-    var seen={};try{seen=JSON.parse(localStorage.getItem("zjhseen_v1")||"{}")}catch(e){}
+  if(_zhbusy)return 0;var tok=zhTok(),pv=zhProv();if(!tok||!pv)return 0;_zhbusy=true;var n=0,del=0,keep=0,bad=0,pgN={};
+  try{var t=await pv.tokenFn(),seen={};try{seen=JSON.parse(localStorage.getItem("zjhseen_v1")||"{}")}catch(e){}
+    var BX=zhBoxes(tok),fails=0;
+    var got=await Promise.all(BX.map(function(bx){return fetch(pv.base+"/zajel_inbox/"+bx.k+".json?auth="+encodeURIComponent(t)).then(function(r){if(!r.ok){fails++;return null}return r.json()}).catch(function(){fails++;return null})}));
+    if(fails===BX.length){if(!silent)zhMsg("⚠️ تعذّر قراءة الوارد — تأكد من قواعد Firebase والإنترنت");return 0}
+    for(var bi=0;bi<BX.length;bi++){var d=got[bi],bx=BX[bi],base=pv.base+"/zajel_inbox/"+bx.k;if(!d||typeof d!=="object")continue;
     var ids=Object.keys(d).sort();
     for(var i=0;i<ids.length;i++){var id=ids[i],b=d[id],drop=false;
       if(typeof b==="string"){try{b=JSON.parse(b)}catch(e){}}
       var L=zhShips(b);
       if(!L.length){bad++;drop=true}
       else{var hitN=0;L.forEach(function(sh0){var sh=zhNormStatus(sh0,b),I=zjInfo(sh),S={ph:I.phone,alt:I.alt,total:I.total,gov:I.gov,city:I.city,t:I.t,ref:sh.reference,num:sh.number,raw:sh};
-          var M=mtMatch([S],orders);if(M.pairs.length){hitN++;var _p=M.pairs[0],_wl=_p.o.coId&&nz(_p.o.coId)===nz(S.num);if(zjApply(_p.o,sh))n++;if((_wl||_p.score>=150)&&S.total&&priceSync(_p.o,S.total,"زاجل"))n++}});
+          if(bx.pg)S.pg=bx.pg;
+          var M=mtMatch([S],orders);if(M.pairs.length){hitN++;var _p=M.pairs[0],_wl=_p.o.coId&&nz(_p.o.coId)===nz(S.num);var _c1=zjApply(_p.o,sh);if(_c1){n++;if(bx.pg)pgN[bx.pg]=(pgN[bx.pg]||0)+1}if((_wl||_p.score>=150)&&S.total&&priceSync(_p.o,S.total,"زاجل"))n++}});
         if(hitN){drop=true}
         else{var f=seen[id]||(seen[id]=Date.now());if(Date.now()-f>3*86400000){drop=true}else keep++}}
-      if(drop){try{var dr=await fetch(base+"/"+id+".json?auth="+encodeURIComponent(t),{method:"DELETE"});if(dr.ok){del++;delete seen[id]}}catch(e){}}}
+      if(drop){try{var dr=await fetch(base+"/"+id+".json?auth="+encodeURIComponent(t),{method:"DELETE"});if(dr.ok){del++;delete seen[id]}}catch(e){}}}}
     try{localStorage.setItem("zjhseen_v1",JSON.stringify(seen))}catch(e){}
     if(n||del){sv(KEY,orders);renderOrders();renderHome()}
     try{localStorage.setItem("zjhlast_v1",String(Date.now()))}catch(e){}
-    if(!silent||n)zhMsg("آخر فحص: "+new Date().toLocaleTimeString("ar-IQ")+"\nتحديث "+n+" طلب"+(keep?" — "+keep+" بانتظار طلب مطابق":"")+(bad?" — "+bad+" رسالة غير مفهومة":""));
+    var pgT=Object.keys(pgN).map(function(k){return "«"+pn(k)+"» "+pgN[k]}).join("، ");
+    if(!silent||n)zhMsg("آخر فحص: "+new Date().toLocaleTimeString("ar-IQ")+"\nتحديث "+n+" طلب"+(pgT?" (روابط البيجات: "+pgT+")":"")+(keep?" — "+keep+" بانتظار طلب مطابق":"")+(bad?" — "+bad+" رسالة غير مفهومة":""));
     if(n)say("⚡ تحدّث "+n+" طلب مباشرة من زاجل")
   }catch(e){if(!silent)zhMsg("⚠️ "+(e&&e.message||e))}finally{_zhbusy=false}
   return n}
 (function(){
-  function show(){var u=zhUrl();$("zhbox").hidden=!u;$("zhurl").value=u;$("zhgen").textContent=u?"توليد رابط جديد":"توليد رابط التحديث المباشر"}
+  function show(){var u=zhUrl();$("zhbox").hidden=!u;$("zhurl").value=u;$("zhgen").textContent=u?"توليد رابط جديد":"توليد رابط التحديث المباشر";
+    var box=$("zhpglist");if(!box)return;box.innerHTML="";if(!u)return;
+    vp().forEach(function(p){var r=mk("div","zhrow"),h=mk("div","zhrt");h.appendChild(mk("b",null,p.name));if(p.code)h.appendChild(mk("span","zhcode",p.code));r.appendChild(h);
+      var url=zhPgUrl(p),inp=mk("input");inp.readOnly=true;inp.value=url;inp.dir="ltr";inp.onclick=function(){inp.select()};r.appendChild(inp);
+      var bt=mk("button","second","نسخ رابط «"+p.name+"»");bt.onclick=function(){cp(url,"✅ اننسخ رابط «"+p.name+"» — الصقه بزاجل برابط التحديثات لحساب هذي البيج")};r.appendChild(bt);box.appendChild(r)})}
   function cp(txt,ok){try{navigator.clipboard.writeText(txt).then(function(){zhMsg(ok)},function(){fb()})}catch(e){fb()}
     function fb(){var a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");zhMsg(ok)}catch(e){zhMsg("انسخه يدوياً")}a.remove()}}
   $("zhgen").onclick=function(){
@@ -3924,7 +3942,7 @@ async function zhPull(silent){
     var a=new Uint8Array(16);try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<16;i++)a[i]=Math.random()*256}
     var t="";for(var i=0;i<16;i++)t+=("0"+a[i].toString(16)).slice(-2);
     try{localStorage.setItem(ZH,t)}catch(e){}show();
-    zhMsg("① انسخ الرابط والصقه بزاجل (رابط التحديثات).\n② افتح Firebase ← Realtime Database ← Rules، وضيف «قواعد Firebase» (زر النسخ) داخل \"rules\" ثم Publish.\n③ خلي التطبيق مفتوح/بالخلفية حتى يسحب التحديثات.")};
+    zhMsg("① انسخ الرابط العام، أو رابط كل بيج، والصقه بزاجل (رابط التحديثات).\n② افتح Firebase ← Realtime Database ← Rules، وضيف «قواعد Firebase» (زر النسخ) داخل \"rules\" ثم Publish.\n③ خلي التطبيق مفتوح/بالخلفية حتى يسحب التحديثات.")};
   $("zhcopy").onclick=function(){cp(zhUrl(),"✅ اننسخ الرابط")};
   $("zhrules").onclick=function(){cp(zhRules(),"✅ اننسخت القواعد — الصقها داخل \"rules\" بـ Firebase ثم Publish")};
   $("zhpull").onclick=function(){zhMsg("جاري الفحص…");zhPull(false)};
