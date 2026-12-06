@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="الأوردرات">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>var APPV="4.74";(function(){try{if(window.Android&&Android.getUpdateHtml&&!window.__upd){var h=Android.getUpdateHtml();if(h&&h.length>50000){var m=/var APPV="([\d.]+)"/.exec(h);if(m){var a=m[1].split(".").map(Number),b=APPV.split("."),n=0,i,x,y;for(i=0;i<4;i++){x=a[i]||0;y=Number(b[i])||0;if(x!==y){n=x>y?1:-1;break}}
+<script>var APPV="4.75";(function(){try{if(window.Android&&Android.getUpdateHtml&&!window.__upd){var h=Android.getUpdateHtml();if(h&&h.length>50000){var m=/var APPV="([\d.]+)"/.exec(h);if(m){var a=m[1].split(".").map(Number),b=APPV.split("."),n=0,i,x,y;for(i=0;i<4;i++){x=a[i]||0;y=Number(b[i])||0;if(x!==y){n=x>y?1:-1;break}}
 if(n>0){window.__upd=1;setTimeout(function(){document.open();document.write(h);document.close()},0)}}}}}catch(e){}})();</script>
 <script>(function(){var t="dark";try{t=localStorage.getItem("theme_v1")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
 <style>
@@ -1072,12 +1072,41 @@ body:has(#s-new:not([hidden])) #toast{bottom:calc(168px + env(safe-area-inset-bo
 .oc3-rb{width:38px!important;height:38px!important}
 .oc3-rb .ic{font-size:1rem!important}
 .ocard.oc3{margin-bottom:12px!important}
+
+/* ===== v4.75 الإعدادات الموحّدة ===== */
+.setbtn+.themebtn{margin-inline-start:0!important}
+.setbtn{color:var(--muted)!important}
+.setback{display:inline-flex;align-items:center;gap:4px;width:auto;margin:0 0 8px;padding:6px 10px 6px 12px;border:0;border-radius:12px;background:var(--soft);color:var(--a3);font-size:.82rem!important;font-weight:700}
+.setback[hidden]{display:none}
+:root[data-theme="dark"] .setback{color:var(--a1);background:rgba(255,255,255,.06)}
+.seth{display:flex;flex-direction:column;gap:2px;margin:2px 2px 12px}
+.seth b{font-size:1.3rem}.seth small{font-size:.78rem;color:var(--muted)}
+.setg{margin-bottom:14px}
+.setgt{font-size:.72rem;font-weight:700;color:var(--muted);margin:0 6px 6px}
+.setgl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2px 12px}
+:root[data-theme="dark"] .setgl{background:rgba(255,255,255,.04)}
+.setgl .hvrow{padding:11px 0}
+.setnew{background:#ef4444;color:#fff;border-radius:999px;padding:1px 7px;font-size:.6rem;font-weight:700;margin-inline-start:6px;vertical-align:middle}
+.setfoot{text-align:center;color:var(--muted);font-size:.72rem;margin:6px 0 2px}
+#s-goods .nf .nfh+label,#s-stock .nf .nfh+label{margin-top:4px}
+
+.grow2{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.grow2:last-child{border-bottom:0}
+.gm2{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.gm2 b{font-size:.92rem}
+.gs2{display:flex;gap:6px;flex-wrap:wrap}
+.gc2{font-size:.72rem;border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--muted);font-weight:600}
+.gc2.sell{background:rgba(34,197,94,.12);color:#15803d}
+:root[data-theme="dark"] .gc2.sell{color:#4ade80}
+.gdel{width:36px;height:36px;flex:none;margin:0;padding:0;border:0;border-radius:12px;background:#fef2f2;color:#dc2626;display:flex;align-items:center;justify-content:center}
+:root[data-theme="dark"] .gdel{background:rgba(239,68,68,.14);color:#f87171}
+.gdel .ic{display:flex}
+#clist:not(:empty){margin-top:12px!important;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <div id="toast" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:99;background:#1b1f24;color:#fff;padding:12px 14px;border-radius:12px;font-size:.95rem;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.35)"></div>
 <div class="wrap">
-<div class="hero"><span class="logo applogo" id="ttlic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" aria-hidden="true"><defs><clipPath id="aixclip"><rect x="18" y="18" width="72" height="72" rx="0"/></clipPath></defs><g clip-path="url(#aixclip)"><rect x="0" y="0" width="108" height="108" fill="#fff"/><g fill="none" stroke-linejoin="round"><path d="M80.00,33.68 A33,33 0 1 1 73.86,27.65" stroke="#4E5A34" stroke-width="2.4" stroke-linecap="round"/><path d="M32.4,53 L40,31.5 L47.6,53" stroke="#4E5A34" stroke-width="5.6" stroke-linecap="butt"/><path d="M35.9,46.2 L44.1,46.2" stroke="#74855F" stroke-width="3.0" stroke-linecap="butt"/><path d="M54.5,31.5 L54.5,41.5" stroke="#74855F" stroke-width="5.6" stroke-linecap="butt"/><path d="M54.5,41.5 L54.5,53" stroke="#2E3A2B" stroke-width="5.6" stroke-linecap="butt"/><path d="M60.5,31.5 L75.5,53" stroke="#2E3A2B" stroke-width="5.6" stroke-linecap="butt"/><path d="M60.5,53 L70.2,39" stroke="#74855F" stroke-width="5.6" stroke-linecap="butt"/><path d="M72.6,35.6 L77.6,28.6" stroke="#74855F" stroke-width="5.6" stroke-linecap="butt"/><path d="M33.3,62 a4.8,4.4 0 1,0 9.6,0 a4.8,4.4 0 1,0 -9.6,0 M42.9,62 L42.9,66.4 Q42.9,73.2 36,73.2" stroke="#2E3A2B" stroke-width="4.6" stroke-linecap="round"/><path d="M48.6,65.2 a5.4,8 0 1,0 10.8,0 a5.4,8 0 1,0 -10.8,0" stroke="#2E3A2B" stroke-width="4.6" stroke-linecap="round"/><path d="M48.6,65.2 C48.6,61 50.6,57.2 54,57.2" stroke="#74855F" stroke-width="4.6" stroke-linecap="round"/><path d="M65.1,62 a4.8,4.4 0 1,0 9.6,0 a4.8,4.4 0 1,0 -9.6,0 M74.7,62 L74.7,66.4 Q74.7,73.2 67.8,73.2" stroke="#2E3A2B" stroke-width="4.6" stroke-linecap="round"/></g></g></svg></span><div class="ht"><h1 id="ttl">AIX909</h1><small id="sub"></small></div><button class="themebtn" id="themebtn" aria-label="الوضع الليلي/النهاري"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button></div>
+<div class="hero"><span class="logo applogo" id="ttlic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" aria-hidden="true"><defs><clipPath id="aixclip"><rect x="18" y="18" width="72" height="72" rx="0"/></clipPath></defs><g clip-path="url(#aixclip)"><rect x="0" y="0" width="108" height="108" fill="#fff"/><g fill="none" stroke-linejoin="round"><path d="M80.00,33.68 A33,33 0 1 1 73.86,27.65" stroke="#4E5A34" stroke-width="2.4" stroke-linecap="round"/><path d="M32.4,53 L40,31.5 L47.6,53" stroke="#4E5A34" stroke-width="5.6" stroke-linecap="butt"/><path d="M35.9,46.2 L44.1,46.2" stroke="#74855F" stroke-width="3.0" stroke-linecap="butt"/><path d="M54.5,31.5 L54.5,41.5" stroke="#74855F" stroke-width="5.6" stroke-linecap="butt"/><path d="M54.5,41.5 L54.5,53" stroke="#2E3A2B" stroke-width="5.6" stroke-linecap="butt"/><path d="M60.5,31.5 L75.5,53" stroke="#2E3A2B" stroke-width="5.6" stroke-linecap="butt"/><path d="M60.5,53 L70.2,39" stroke="#74855F" stroke-width="5.6" stroke-linecap="butt"/><path d="M72.6,35.6 L77.6,28.6" stroke="#74855F" stroke-width="5.6" stroke-linecap="butt"/><path d="M33.3,62 a4.8,4.4 0 1,0 9.6,0 a4.8,4.4 0 1,0 -9.6,0 M42.9,62 L42.9,66.4 Q42.9,73.2 36,73.2" stroke="#2E3A2B" stroke-width="4.6" stroke-linecap="round"/><path d="M48.6,65.2 a5.4,8 0 1,0 10.8,0 a5.4,8 0 1,0 -10.8,0" stroke="#2E3A2B" stroke-width="4.6" stroke-linecap="round"/><path d="M48.6,65.2 C48.6,61 50.6,57.2 54,57.2" stroke="#74855F" stroke-width="4.6" stroke-linecap="round"/><path d="M65.1,62 a4.8,4.4 0 1,0 9.6,0 a4.8,4.4 0 1,0 -9.6,0 M74.7,62 L74.7,66.4 Q74.7,73.2 67.8,73.2" stroke="#2E3A2B" stroke-width="4.6" stroke-linecap="round"/></g></g></svg></span><div class="ht"><h1 id="ttl">AIX909</h1><small id="sub"></small></div><button class="themebtn setbtn" id="setbtn" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="themebtn" id="themebtn" aria-label="الوضع الليلي/النهاري"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button></div>
 
 <section id="s-home" class="tab">
 <div class="hchips" id="hchips"></div>
@@ -1152,8 +1181,8 @@ body:has(#s-new:not([hidden])) #toast{bottom:calc(168px + env(safe-area-inset-bo
 </section>
 
 <section id="s-stock" class="tab" hidden>
-<div class="card">
-<label for="ksel">الصفحة</label><select id="ksel"></select>
+<div class="card nf"><div class="nfh"><span class="hvic" style="--c:#16a34a"><span class="ic" data-ic="stock"></span></span><b>إضافة للمخزن</b><small>الكميات اللي توصلك</small></div>
+<label for="ksel">البيج</label><select id="ksel"></select>
 <div class="row">
 <div><label for="kname">اسم المنتج</label><input id="kname" list="klist" autocomplete="off"></div>
 <div><label for="kqty">الكمية الواردة</label><input id="kqty" type="number" inputmode="numeric"></div>
@@ -1166,7 +1195,7 @@ body:has(#s-new:not([hidden])) #toast{bottom:calc(168px + env(safe-area-inset-bo
 </div>
 <div id="tierbox"></div>
 <div id="klistbox"></div>
-<div class="hint" style="text-align:center;margin:14px 0 4px">رقم النسخة: 4.74</div>
+<div class="hint" style="text-align:center;margin:14px 0 4px">رقم النسخة: 4.75</div>
 </section>
 
 <section id="s-new" class="tab" hidden>
@@ -1264,14 +1293,13 @@ body:has(#s-new:not([hidden])) #toast{bottom:calc(168px + env(safe-area-inset-bo
 </section>
 
 <section id="s-goods" class="tab" hidden>
-<div class="card">
-<label for="gsel">البضاعة لصفحة</label>
+<div class="card nf"><div class="nfh"><span class="hvic" style="--c:#0ea5e9"><span class="ic" data-ic="store"></span></span><b>البيج</b><small>البضاعة والتوصيل لكل بيج</small></div>
+<label for="gsel">البيج</label>
 <select id="gsel"></select>
 <label for="fdeliv">كلفة التوصيل الثابتة  (لهذي الصفحة)</label>
 <input id="fdeliv" type="number" inputmode="decimal" min="0">
 </div>
-<div class="card">
-<strong>إضافة بضاعة بسعر الجملة </strong>
+<div class="card nf"><div class="nfh"><span class="hvic" style="--c:#db2777"><span class="ic" data-ic="tag"></span></span><b>إضافة بضاعة</b><small>بسعر الجملة</small></div>
 <div class="row" style="margin-top:8px"><input id="cname" placeholder="اسم المنتج" autocomplete="off"><input id="ccost" type="number" inputmode="decimal" min="0" placeholder="سعر الجملة"></div>
 <input id="cprice" type="number" inputmode="decimal" min="0" placeholder="سعر البيع لهذا الجملة (اختياري)" style="margin-top:10px">
 <div class="hint" style="margin-top:4px">نفس الاسم بجملة مختلفة؟ اكتب الاسم نفسه وحدد سعر البيع، ويختار التطبيق الجملة الصحيحة حسب سعر البيع.</div>
@@ -1342,7 +1370,7 @@ body:has(#s-new:not([hidden])) #toast{bottom:calc(168px + env(safe-area-inset-bo
 <div class="lnopts"><div class="lnseg" id="lnlay"><button data-v="grid"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg> شبكة</button><button data-v="list"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg> قائمة</button><button data-v="cards"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="3" y="3" width="8" height="18" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg> بطاقات</button></div>
 <div class="lnseg sm" id="lnist"><button data-v="soft">هادئ</button><button data-v="color">ملوّن</button><button data-v="mono">أحادي</button></div></div>
 <div id="lnbody"></div>
-<div id="lnpool" hidden>
+<div id="lnpool" hidden><button class="qa" id="qset"><span class="chipq gi ic" data-ic="sliders" style="--c:#475569;--c2:#94a3b8"></span>الإعدادات</button>
 <button class="qa main" data-go="new"><span class="chipq gi ic" data-ic="plus" style="--c:var(--a2);--c2:var(--a0)"></span>طلب جديد</button>
 <button class="qa" data-go="orders"><span class="chipq gi ic" data-ic="orders" style="--c:#0891b2;--c2:#22d3ee"></span>الطلبات</button>
 <button class="qa" id="qmonth"><span class="chipq gi ic" data-ic="calendar" style="--c:#0d9488;--c2:#5eead4"></span>تقرير الشهر</button>
@@ -1359,7 +1387,7 @@ body:has(#s-new:not([hidden])) #toast{bottom:calc(168px + env(safe-area-inset-bo
 <button class="qa" id="coqa"><span class="chipq gi ic" data-ic="refresh" style="--c:#e11d48;--c2:#fb7185"></span>تحديث الحالات</button>
 </div>
 </div></div>
-<div class="modal" id="setm" hidden><div class="sheet" style="max-height:88vh;overflow:auto"><div data-p="acct" hidden><h3>الربط السحابي (Firebase)</h3>
+<div class="modal" id="setm" hidden><div class="sheet" style="max-height:88vh;overflow:auto"><button class="setback" id="setback" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>الإعدادات</button><div data-p="home" hidden><div class="seth"><b>الإعدادات</b><small>كل شي يخص حسابك والتطبيق بمكان واحد</small></div><div id="setlist"></div><div class="setfoot" id="setfoot"></div></div><div data-p="acct" hidden><h3>الربط السحابي (Firebase)</h3>
 <div class="card">
 <div class="hint" style="margin-bottom:8px">سجّل دخول بيوزر وباسورد حسابك، وتنزل طلباتك على أي جهاز تلقائياً.</div>
 <div id="lgbox">
@@ -2983,7 +3011,7 @@ function go(name){
 }
 window.__back=function(){
   if(!$("lnm").hidden){$("lnm").hidden=true;return true}
-  if(!$("setm").hidden){$("setm").hidden=true;return true}if(!$("profm").hidden){$("profm").hidden=true;return true}if(!$("modal").hidden){closeEdit();return true}
+  if(!$("setm").hidden){if(!$("setback").hidden){openSet("home");return true}$("setm").hidden=true;return true}if(!$("profm").hidden){$("profm").hidden=true;return true}if(!$("modal").hidden){closeEdit();return true}
   if(screen==="orders"&&window.__fromMon){backToMonth();return true}
   if(screen!=="home"){go("home");return true}
   return false;
@@ -3549,12 +3577,13 @@ function rcat(){
   var c=gPage().costs,keys=Object.keys(c);
   if(!keys.length)box.appendChild(mk("div","empty","ما أضفت بضاعة لهذي الصفحة"));
   keys.forEach(function(n){
-    var d=document.createElement("div");d.className="bar";d.style.margin="8px 0 0";
+    var d=mk("div","grow2");
     var i=n.lastIndexOf("|"),nm2=i>-1?n.slice(0,i):n,pr=i>-1?n.slice(i+1):"";
-    var s=document.createElement("span");s.textContent=nm2+(pr?" (بيع "+pr+")":"")+" — جملة "+c[n];
-    var b=document.createElement("button");b.className="ghost";b.textContent="حذف";
-    b.onclick=function(){delete c[n];savePages();rcat();lookup()};
-    d.appendChild(s);d.appendChild(b);box.appendChild(d);
+    var ic=mk("span","hvic");ic.style.setProperty("--c","#db2777");ic.appendChild(ico("tag"));d.appendChild(ic);
+    var s=mk("div","gm2");s.appendChild(mk("b",null,nm2));var gs=mk("div","gs2");if(pr)gs.appendChild(mk("span","gc2 sell","بيع "+fmt(pr)));gs.appendChild(mk("span","gc2","جملة "+fmt(c[n])));s.appendChild(gs);d.appendChild(s);
+    var b=mk("button","gdel");b.title="حذف";b.setAttribute("aria-label","حذف");b.appendChild(ico("trash"));
+    b.onclick=function(){cfm("تحذف «"+nm2+"» من البضاعة؟",function(){delete c[n];savePages();rcat();lookup()})};
+    d.appendChild(b);box.appendChild(d);
   });
 }
 $("cadd").onclick=function(){
@@ -4060,7 +4089,26 @@ async function sLoad(){sMsg("جاري التحميل…");
   $("s-wasave").onclick=async function(){var v=String($("s-wa").value||"").replace(/\D/g,"");if(v.length<10){sMsg("اكتب الرقم مع 964");return}
     try{await fbReq("meta/contact","PUT",v);sMsg("✓ انحفظ الرقم")}catch(e){sMsg("⚠️ "+(e.status===401||e.status===403?"انشر قواعد البيع أول":e.message))}};
   $("s-rcopy").onclick=function(){var t=$("s-rules");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){try{document.execCommand("copy")}catch(x){}}say("اننسخت القواعد")}})();
-function openSet(k){document.querySelectorAll("#setm [data-p]").forEach(function(d){d.hidden=d.getAttribute("data-p")!==k});$("setm").hidden=false}
+function openSet(k){document.querySelectorAll("#setm [data-p]").forEach(function(d){d.hidden=d.getAttribute("data-p")!==k});$("setm").hidden=false;var sb=$("setback");if(sb)sb.hidden=(k==="home");if(k==="home")setHome();try{$("setm").querySelector(".sheet").scrollTop=0}catch(e){}}
+/* ===== v4.75: شاشة الإعدادات الموحّدة ===== */
+function setHome(){var box=$("setlist");if(!box)return;box.innerHTML="";
+  var c=null;try{c=window.__cfgGet?window.__cfgGet():null}catch(e){}
+  var acct=c&&c.email?"مربوط: "+c.email:"مو مربوط — بياناتك على هذا الجهاز بس";
+  var zk="";try{zk=localStorage.getItem("zjkey_v1")||""}catch(e){}
+  var sk="";try{sk=localStorage.getItem("skin_v1")||""}catch(e){}
+  var SKN={"":"سماوي",ios:"آيفون",olive:"زيتوني",emerald:"زمردي",violet:"بنفسجي",sand:"رملي",rose:"وردي",graphite:"جرافيت",sunset:"غروب"};
+  var th=document.documentElement.getAttribute("data-theme")==="dark"?"داكن":"فاتح";
+  var us=updState?updState():{web:false,apk:false};
+  var owner=$("qsales")&&!$("qsales").hidden;
+  var G=[["الحساب",[["user","#0ea5e9","الحساب والمزامنة",acct,"#qacct"]].concat(owner?[["store","#10b981","المبيعات وأكواد التفعيل","تفعيل التجار والأكواد","#qsales"]]:[])],
+    ["الربط",[["truck","#ef4444","ربط زاجل",zk?"مربوط ✓ — إرسال وتحديث تلقائي":"مو مربوط","#qzj"]]],
+    ["البيانات",[["database","#14b8a6","النسخ الاحتياطي","حفظ واسترجاع بياناتك","#qbk"]]],
+    ["التطبيق",[["palette","#8b5cf6","المظهر والثيمات",(SKN[sk]||"سماوي")+" · "+th,"#qlook"],["download","#0284c7","تحديث التطبيق",(us.web||us.apk)?"نسخة جديدة جاهزة":"النسخة "+APPV,"#qupd",(us.web||us.apk)]]]];
+  G.forEach(function(g){var w=mk("div","setg");w.appendChild(mk("div","setgt",g[0]));var l=mk("div","setgl");
+    g[1].forEach(function(x){var r=hvRow({ic:x[0],c:x[1],t:x[2],s:x[3],go:function(){hvClick(x[4])}});if(x[5])r.querySelector(".hvrt b").appendChild(mk("span","setnew","جديد"));l.appendChild(r)});w.appendChild(l);box.appendChild(w)});
+  $("setfoot").textContent="AIX909 · النسخة "+APPV}
+$("setbtn").onclick=function(){openSet("home")};$("qset").onclick=function(){openSet("home")};
+$("setback").onclick=function(){openSet("home")};
 $("qacct").onclick=function(){openSet("acct")};
 /* v4.67: المظهر والثيمات */
 (function(){var SK=[["","سماوي","#38bdf8","#0284c7"],["ios","آيفون","#4da3ff","#007aff"],["olive","زيتوني","#8a9a6b","#4a5830"],["emerald","زمردي","#34d399","#059669"],["violet","بنفسجي","#8b7dff","#5145e5"],["sand","رملي","#d4a373","#8f6136"],["rose","وردي","#fb7185","#e11d48"],["graphite","جرافيت","#6b7280","#111827"],["sunset","غروب","#fb923c","#ea580c"]];
@@ -4147,8 +4195,8 @@ setTimeout(async function(){await updFetchJ();updBadge()},4000);
 setInterval(async function(){if(document.hidden)return;await updFetchJ();updBadge()},15*60000);
 /* ===== v4.72: لوحة كل الأدوات ===== */
 (function(){
-  var SEC=[["الطلبات",["go:new","go:orders","coqa","qmonth"]],["المتجر",["go:pages","go:goods","go:stock","go:debts"]],["الربط والحساب",["qzj","qacct","qsales","qbk"]],["التطبيق",["qlook","qupd"]]];
-  var DESC={"go:new":"سجّل طلب بثواني","go:orders":"كل طلباتك وحالاتها","coqa":"من ملف زاجل (إكسل)","qmonth":"كل يوم لكل بيج","go:pages":"بيجاتك وأكوادها","go:goods":"الأسعار والجملة","go:stock":"الكميات لكل بيج","go:debts":"اللي لك وعليك","qzj":"إرسال وتحديث مباشر","qacct":"الحساب والمزامنة","qsales":"الأكواد والتفعيل","qbk":"حفظ واسترجاع","qlook":"الثيمات والألوان","qupd":"آخر نسخة بضغطة"};
+  var SEC=[["الطلبات",["go:new","go:orders","coqa","qmonth"]],["المتجر",["go:pages","go:goods","go:stock","go:debts"]],["الربط والحساب",["qzj","qacct","qsales","qbk"]],["التطبيق",["qset","qlook","qupd"]]];
+  var DESC={"go:new":"سجّل طلب بثواني","go:orders":"كل طلباتك وحالاتها","coqa":"من ملف زاجل (إكسل)","qmonth":"كل يوم لكل بيج","go:pages":"بيجاتك وأكوادها","go:goods":"الأسعار والجملة","go:stock":"الكميات لكل بيج","go:debts":"اللي لك وعليك","qzj":"إرسال وتحديث مباشر","qacct":"الحساب والمزامنة","qsales":"الأكواد والتفعيل","qbk":"حفظ واسترجاع","qset":"الحساب والربط والتطبيق","qlook":"الثيمات والألوان","qupd":"آخر نسخة بضغطة"};
   var pool=$("lnpool"),body=$("lnbody"),sh=document.querySelector("#lnm .lnsheet");
   function key(b){return b.id||("go:"+b.getAttribute("data-go"))}
   var M={};[].slice.call(pool.querySelectorAll(".qa")).forEach(function(b){var k=key(b);M[k]=b;var lb=b.textContent.trim();
