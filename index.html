@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="الأوردرات">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>var APPV="4.71";(function(){try{if(window.Android&&Android.getUpdateHtml&&!window.__upd){var h=Android.getUpdateHtml();if(h&&h.length>50000){var m=/var APPV="([\d.]+)"/.exec(h);if(m){var a=m[1].split(".").map(Number),b=APPV.split("."),n=0,i,x,y;for(i=0;i<4;i++){x=a[i]||0;y=Number(b[i])||0;if(x!==y){n=x>y?1:-1;break}}
+<script>var APPV="4.72";(function(){try{if(window.Android&&Android.getUpdateHtml&&!window.__upd){var h=Android.getUpdateHtml();if(h&&h.length>50000){var m=/var APPV="([\d.]+)"/.exec(h);if(m){var a=m[1].split(".").map(Number),b=APPV.split("."),n=0,i,x,y;for(i=0;i<4;i++){x=a[i]||0;y=Number(b[i])||0;if(x!==y){n=x>y?1:-1;break}}
 if(n>0){window.__upd=1;setTimeout(function(){document.open();document.write(h);document.close()},0)}}}}}catch(e){}})();</script>
 <script>(function(){var t="dark";try{t=localStorage.getItem("theme_v1")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
 <style>
@@ -848,6 +848,94 @@ input,select,textarea{font-size:.95rem!important}
 .mtab.amt td{font-size:.8rem}
 .mtab .mempty{padding:24px;color:var(--muted);font-weight:400}
 .opayb.monb{border-color:var(--a2)}
+
+/* ===== v4.72 لوحة كل الأدوات ===== */
+.lnch{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:22px;color:var(--text);text-align:right;box-shadow:0 4px 14px rgba(var(--arg),.07)}
+.lnch:active{transform:scale(.99)}
+.lnmini{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:44px;height:44px;flex:none;padding:7px;border-radius:15px;background:var(--soft)}
+.lnmini i{border-radius:5px;background:var(--c);opacity:.9}
+.lnt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lnt b{font-size:1rem}.lnt small{font-size:.74rem!important;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnchev{color:var(--muted);display:flex}
+.lndot{background:#ef4444;color:#fff;border-radius:999px;padding:3px 9px;font-size:.68rem!important;font-weight:700}
+:root[data-theme="dark"] .lnch{background:rgba(var(--dkc),.72)}
+.updban{display:flex;align-items:center;gap:10px;margin:-4px 0 14px;padding:10px 12px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--arg),.14),rgba(var(--arg1),.08));border:1px solid rgba(var(--arg),.3)}
+.updban[hidden]{display:none}
+.updban>.ic{display:flex;width:34px;height:34px;flex:none;align-items:center;justify-content:center;border-radius:11px;background:var(--a2);color:#fff}
+.updban>div{flex:1;min-width:0;display:flex;flex-direction:column}.updban b{font-size:.9rem}.updban small{font-size:.72rem!important;color:var(--muted)}
+.updban button{margin:0;width:auto;padding:9px 16px;border-radius:12px;background:var(--a2);color:#fff;border:0;font-weight:700}
+.lnsheet{padding-top:8px!important;max-height:90vh}
+.lngrab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 10px}
+.lnh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lnh b{font-size:1.15rem}
+.lnx{width:34px;height:34px;border-radius:50%;padding:0;margin:0;background:var(--soft);color:var(--muted);border:0;font-size:.85rem!important}
+.lnopts{display:flex;gap:8px;margin-bottom:6px}
+.lnseg{flex:1.6;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--soft);border-radius:13px;padding:3px}
+.lnseg.sm{flex:1}
+.lnseg button{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;padding:7px 2px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:.72rem!important;white-space:nowrap}
+.lnseg button.on{background:var(--card);color:var(--text);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+:root[data-theme="dark"] .lnseg button.on{background:rgba(255,255,255,.1)}
+.lnsec{margin-top:14px}
+.lnst{font-size:.72rem!important;font-weight:700;color:var(--muted);margin:0 4px 6px;letter-spacing:.02em}
+#lnm .qa{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--text);font-family:inherit}
+#lnm .qa[hidden]{display:none!important}
+#lnm .qa .ql{font-weight:600}
+#lnm .qa .qd{color:var(--muted)}
+#lnm .qa .qcv{display:none;color:var(--muted)}
+/* الأيقونة */
+#lnm .qa .chipq{position:relative;flex:none;display:flex!important;align-items:center;justify-content:center;width:50px!important;height:50px!important;border-radius:16px!important;box-shadow:none!important;padding:0!important;overflow:hidden}
+#lnm .qa .chipq svg{position:relative;width:24px!important;height:24px!important;filter:none!important}
+#lnm [data-ist="soft"] .qa .chipq{background:transparent!important;color:var(--c)!important}
+#lnm [data-ist="soft"] .qa .chipq:before{content:"";position:absolute;inset:0;background:var(--c);opacity:.13}
+:root[data-theme="dark"] #lnm [data-ist="soft"] .qa .chipq{color:var(--c2)!important}
+:root[data-theme="dark"] #lnm [data-ist="soft"] .qa .chipq:before{opacity:.2}
+#lnm [data-ist="color"] .qa .chipq{background:linear-gradient(150deg,var(--c2),var(--c))!important;color:#fff!important;box-shadow:0 6px 14px -4px var(--c)!important}
+#lnm [data-ist="color"] .qa .chipq svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))!important}
+#lnm [data-ist="mono"] .qa .chipq{background:var(--soft)!important;color:var(--a2)!important;border:1px solid var(--line)}
+:root[data-theme="dark"] #lnm [data-ist="mono"] .qa .chipq{background:rgba(255,255,255,.05)!important;color:var(--a1)!important}
+/* شبكة */
+#lnm [data-lay="grid"] .lngrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px}
+#lnm [data-lay="grid"] .qa{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 2px;border-radius:16px;text-align:center}
+#lnm [data-lay="grid"] .qa:active{background:var(--soft)}
+#lnm [data-lay="grid"] .qa .ql{font-size:.72rem!important;line-height:1.25}
+#lnm [data-lay="grid"] .qa .qd{display:none}
+/* قائمة */
+#lnm [data-lay="list"] .lngrid{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+:root[data-theme="dark"] #lnm [data-lay="list"] .lngrid{background:rgba(255,255,255,.03)}
+#lnm [data-lay="list"] .qa{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+#lnm [data-lay="list"] .qa:last-child{border-bottom:0}
+#lnm [data-lay="list"] .qa:active{background:var(--soft)}
+#lnm [data-lay="list"] .qa .chipq{grid-row:1/3;width:40px!important;height:40px!important;border-radius:12px!important}
+#lnm [data-lay="list"] .qa .chipq svg{width:21px!important;height:21px!important}
+#lnm [data-lay="list"] .qa .ql{font-size:.9rem!important;align-self:end}
+#lnm [data-lay="list"] .qa .qd{font-size:.72rem!important;align-self:start}
+#lnm [data-lay="list"] .qa .qcv{display:flex;grid-row:1/3;grid-column:3}
+/* بطاقات */
+#lnm [data-lay="cards"] .lngrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#lnm [data-lay="cards"] .qa{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);min-height:112px}
+:root[data-theme="dark"] #lnm [data-lay="cards"] .qa{background:rgba(255,255,255,.04)}
+#lnm [data-lay="cards"] .qa:active{transform:scale(.98)}
+#lnm [data-lay="cards"] .qa .chipq{width:42px!important;height:42px!important;border-radius:13px!important;margin-bottom:6px}
+#lnm [data-lay="cards"] .qa .ql{font-size:.88rem!important}
+#lnm [data-lay="cards"] .qa .qd{font-size:.7rem!important}
+#lnm [data-lay="grid"] .qa.hasupd .chipq:after{content:"";position:absolute;top:5px;left:5px;width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px var(--card)}
+#lnm :not([data-lay="grid"]) .qa.hasupd .ql:after,#lnm [data-lay="list"] .qa.hasupd .ql:after,#lnm [data-lay="cards"] .qa.hasupd .ql:after{content:"جديد";margin-inline-start:6px;background:#ef4444;color:#fff;border-radius:999px;padding:1px 7px;font-size:.6rem;font-weight:700;vertical-align:middle}
+:root[data-shape="sharp"] #lnm .qa .chipq{border-radius:8px!important}
+:root[data-shape="round"] #lnm .qa .chipq{border-radius:50%!important}
+/* شاشة التحديث */
+.updc{text-align:center}
+.updhd{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 12px}
+.updlg{width:72px;height:72px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 8px 22px rgba(15,23,42,.14);display:block}
+.updlg svg{width:100%;height:100%;display:block}
+.updhd>div{display:flex;flex-direction:column}.updhd b{font-size:1.15rem}.updhd small{color:var(--muted);font-size:.8rem}
+.updst{font-size:.85rem;color:var(--muted);margin:6px 0 10px;min-height:1.3em}
+.updst.busy{color:var(--a3)}.updst.ok{color:#16a34a;font-weight:700}.updst.warn{color:#c2410c}
+:root[data-theme="dark"] .updst.busy{color:var(--a1)}:root[data-theme="dark"] .updst.ok{color:#4ade80}:root[data-theme="dark"] .updst.warn{color:#fdba74}
+.updbar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:0 0 12px}
+.updbar i{display:block;height:100%;width:3%;background:linear-gradient(90deg,var(--a1),var(--a2));border-radius:9px;transition:width .4s}
+.updapk{text-align:right;margin-top:12px;padding:12px;border-radius:16px;background:var(--soft)}
+.updapk b{display:block;margin-bottom:4px}
+.updadv{margin-top:10px}.updadv summary{color:var(--muted);font-size:.8rem;cursor:pointer;padding:6px 2px}
 </style>
 </head>
 <body>
@@ -893,23 +981,8 @@ input,select,textarea{font-size:.95rem!important}
 <div class="row" style="margin-top:8px"><button class="second" id="repbtn" style="margin:0">📋 تقرير اليوم</button><button class="second" id="monbtn" style="margin:0">📅 تقرير الشهر</button></div>
 <div class="card" id="repbox" hidden><textarea id="reptxt" rows="9" style="direction:rtl"></textarea>
 <div class="row"><button class="primary" id="repcopy">نسخ</button><button class="second" id="repwa">إرسال بالواتساب</button></div><div class="hint" id="repmsg"></div></div>
-<div class="qcard"><div class="qch"><span class="ic" data-ic="zap"></span>اختصارات سريعة</div>
-<div class="qgrid">
-<button class="qa main" data-go="new"><span class="chipq gi ic" data-ic="plus" style="--c:var(--a2);--c2:var(--a0)"></span>طلب جديد</button>
-<button class="qa" data-go="orders"><span class="chipq gi ic" data-ic="orders" style="--c:#0891b2;--c2:#22d3ee"></span>الطلبات</button>
-<button class="qa" id="qmonth"><span class="chipq gi ic" data-ic="calendar" style="--c:#0d9488;--c2:#5eead4"></span>تقرير الشهر</button>
-<button class="qa" data-go="pages"><span class="chipq gi ic" data-ic="file" style="--c:#ea580c;--c2:#fbbf24"></span>الصفحات</button>
-<button class="qa" data-go="goods"><span class="chipq gi ic" data-ic="tag" style="--c:#db2777;--c2:#f472b6"></span>البضاعة</button>
-<button class="qa" data-go="stock"><span class="chipq gi ic" data-ic="stock" style="--c:#65a30d;--c2:#a3e635"></span>المخزن</button>
-<button class="qa" data-go="debts"><span class="chipq gi ic" data-ic="wallet" style="--c:#9333ea;--c2:#c084fc"></span>الديون</button>
-<button class="qa" id="qzj"><span class="chipq gi ic" data-ic="truck" style="--c:#b91c1c;--c2:#f87171"></span>ربط زاجل</button>
-<button class="qa" id="qsales" hidden><span class="chipq gi ic" data-ic="paid" style="--c:#16a34a;--c2:#4ade80"></span>المبيعات</button>
-<button class="qa" id="qacct"><span class="chipq gi ic" data-ic="user" style="--c:#0369a1;--c2:#38bdf8"></span>الحساب والربط</button>
-<button class="qa" id="qlook"><span class="chipq gi ic" data-ic="palette" style="--c:#7c3aed;--c2:#f472b6"></span>المظهر والثيمات</button>
-<button class="qa" id="qbk"><span class="chipq gi ic" data-ic="database" style="--c:#0d9488;--c2:#2dd4bf"></span>النسخ الاحتياطي</button>
-<button class="qa" id="qupd"><span class="chipq gi ic" data-ic="download" style="--c:#0284c7;--c2:#7dd3fc"></span>تحديث التطبيق</button>
-<button class="qa" id="coqa"><span class="chipq gi ic" data-ic="refresh" style="--c:#e11d48;--c2:#fb7185"></span>تحديث الحالات</button>
-</div></div>
+<button class="lnch" id="lnchbtn"><span class="lnmini"><i style="--c:var(--a2)"></i><i style="--c:#f97316"></i><i style="--c:#ef4444"></i><i style="--c:#8b5cf6"></i></span><span class="lnt"><b>كل الأدوات</b><small id="lnsub">الطلبات، البيجات، زاجل، المظهر، التحديث…</small></span><span class="lndot" id="lndot" hidden>تحديث</span><span class="lnchev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></button>
+<div class="updban" id="updban" hidden><span class="ic" data-ic="download"></span><div><b id="updbant">نسخة جديدة جاهزة</b><small>اضغط «تحديث» وخلص — ما تحتاج تنزل شي</small></div><button id="updbanb">تحديث</button></div>
 <h3>الصفحات (اضغط لعرض صفحة وحدها)</h3>
 <div class="hint" style="font-size:.7rem;margin:-4px 0 4px">🟩 وصلت &nbsp; 🟧 قيد التوصيل/مسجلة &nbsp; 🟥 راجعة — الارتفاع = عدد الطلبات</div>
 <div id="h_pages"></div>
@@ -949,7 +1022,7 @@ input,select,textarea{font-size:.95rem!important}
 </div>
 <div id="tierbox"></div>
 <div id="klistbox"></div>
-<div class="hint" style="text-align:center;margin:14px 0 4px">رقم النسخة: 4.71</div>
+<div class="hint" style="text-align:center;margin:14px 0 4px">رقم النسخة: 4.72</div>
 </section>
 
 <section id="s-new" class="tab" hidden>
@@ -1113,6 +1186,29 @@ input,select,textarea{font-size:.95rem!important}
 <button class="second" id="e_cancel">إلغاء</button>
 </div></div>
 
+<div class="modal" id="lnm" hidden><div class="sheet lnsheet" data-lay="grid" data-ist="soft">
+<div class="lngrab"></div>
+<div class="lnh"><b>كل الأدوات</b><button class="lnx" id="lnclose" aria-label="إغلاق">✕</button></div>
+<div class="lnopts"><div class="lnseg" id="lnlay"><button data-v="grid"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg> شبكة</button><button data-v="list"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg> قائمة</button><button data-v="cards"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="3" y="3" width="8" height="18" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg> بطاقات</button></div>
+<div class="lnseg sm" id="lnist"><button data-v="soft">هادئ</button><button data-v="color">ملوّن</button><button data-v="mono">أحادي</button></div></div>
+<div id="lnbody"></div>
+<div id="lnpool" hidden>
+<button class="qa main" data-go="new"><span class="chipq gi ic" data-ic="plus" style="--c:var(--a2);--c2:var(--a0)"></span>طلب جديد</button>
+<button class="qa" data-go="orders"><span class="chipq gi ic" data-ic="orders" style="--c:#0891b2;--c2:#22d3ee"></span>الطلبات</button>
+<button class="qa" id="qmonth"><span class="chipq gi ic" data-ic="calendar" style="--c:#0d9488;--c2:#5eead4"></span>تقرير الشهر</button>
+<button class="qa" data-go="pages"><span class="chipq gi ic" data-ic="file" style="--c:#ea580c;--c2:#fbbf24"></span>الصفحات</button>
+<button class="qa" data-go="goods"><span class="chipq gi ic" data-ic="tag" style="--c:#db2777;--c2:#f472b6"></span>البضاعة</button>
+<button class="qa" data-go="stock"><span class="chipq gi ic" data-ic="stock" style="--c:#65a30d;--c2:#a3e635"></span>المخزن</button>
+<button class="qa" data-go="debts"><span class="chipq gi ic" data-ic="wallet" style="--c:#9333ea;--c2:#c084fc"></span>الديون</button>
+<button class="qa" id="qzj"><span class="chipq gi ic" data-ic="truck" style="--c:#b91c1c;--c2:#f87171"></span>ربط زاجل</button>
+<button class="qa" id="qsales" hidden><span class="chipq gi ic" data-ic="paid" style="--c:#16a34a;--c2:#4ade80"></span>المبيعات</button>
+<button class="qa" id="qacct"><span class="chipq gi ic" data-ic="user" style="--c:#0369a1;--c2:#38bdf8"></span>الحساب والربط</button>
+<button class="qa" id="qlook"><span class="chipq gi ic" data-ic="palette" style="--c:#7c3aed;--c2:#f472b6"></span>المظهر والثيمات</button>
+<button class="qa" id="qbk"><span class="chipq gi ic" data-ic="database" style="--c:#0d9488;--c2:#2dd4bf"></span>النسخ الاحتياطي</button>
+<button class="qa" id="qupd"><span class="chipq gi ic" data-ic="download" style="--c:#0284c7;--c2:#7dd3fc"></span>تحديث التطبيق</button>
+<button class="qa" id="coqa"><span class="chipq gi ic" data-ic="refresh" style="--c:#e11d48;--c2:#fb7185"></span>تحديث الحالات</button>
+</div>
+</div></div>
 <div class="modal" id="setm" hidden><div class="sheet" style="max-height:88vh;overflow:auto"><div data-p="acct" hidden><h3>الربط السحابي (Firebase)</h3>
 <div class="card">
 <div class="hint" style="margin-bottom:8px">سجّل دخول بيوزر وباسورد حسابك، وتنزل طلباتك على أي جهاز تلقائياً.</div>
@@ -1146,9 +1242,15 @@ input,select,textarea{font-size:.95rem!important}
 <div class="hint" id="s-uid" style="direction:ltr;text-align:left;margin:6px 0"></div>
 <textarea id="s-rules" rows="6" readonly style="direction:ltr;text-align:left;font-size:.7rem"></textarea>
 <button class="second" id="s-rcopy">نسخ القواعد</button></div>
-</div><div data-p="upd" hidden><div id="updcard" hidden><h3>التحديث التلقائي</h3><div class="card"><div class="hint">الصق رابط ملف البرنامج (index.html) على GitHub مرة وحدة، وبعدها يتحدث البرنامج لحاله عند كل فتح.</div>
+</div><div data-p="upd" hidden><h3>تحديث التطبيق</h3>
+<div class="card updc"><div class="updhd"><span class="updlg" id="updlg"></span><div><b>AIX909</b><small id="updver"></small></div></div>
+<div class="updst" id="updst">اضغط «تحديث الآن» — يفحص وينزّل ويشغّل النسخة الجديدة لحاله</div>
+<div class="updbar" id="updbar" hidden><i id="updbari"></i></div>
+<button class="primary" id="updnow">تحديث الآن</button>
+<div class="updapk" id="updapk" hidden></div></div>
+<details class="updadv"><summary>إعدادات متقدمة</summary><div id="updcard" hidden><div class="card"><div class="hint">الصق رابط ملف البرنامج (index.html) على GitHub مرة وحدة، وبعدها يتحدث البرنامج لحاله عند كل فتح.</div>
 <input id="updurl" style="direction:ltr;text-align:left" placeholder="https://raw.githubusercontent.com/اسمك/المشروع/main/index.html" autocapitalize="off">
-<button id="updsave" class="second">حفظ وفحص التحديث الآن</button><div class="hint" id="updmsg"></div></div></div>
+<button id="updsave" class="second">حفظ وفحص التحديث الآن</button><div class="hint" id="updmsg"></div></div></div></details>
 </div><div data-p="zj" hidden><h3>الربط مع زاجل (API)</h3>
 <div class="card"><div class="hint">ولّد مفتاح من موقع زاجل (ربط برنامجك) والصقه هنا. يتخزن على جهازك فقط.</div>
 <input id="zjkey" type="password" autocomplete="off" autocapitalize="off" style="direction:ltr;text-align:left" placeholder="zjm_...">
@@ -2657,6 +2759,7 @@ function go(name){
   window.scrollTo(0,0);
 }
 window.__back=function(){
+  if(!$("lnm").hidden){$("lnm").hidden=true;return true}
   if(!$("setm").hidden){$("setm").hidden=true;return true}if(!$("profm").hidden){$("profm").hidden=true;return true}if(!$("modal").hidden){closeEdit();return true}
   if(screen==="orders"&&window.__fromMon){backToMonth();return true}
   if(screen!=="home"){go("home");return true}
@@ -3751,7 +3854,90 @@ $("qacct").onclick=function(){openSet("acct")};
   document.querySelectorAll("#lkshape button").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-s");ss("shape_v1",v);if(v)R.setAttribute("data-shape",v);else R.removeAttribute("data-shape");draw()}});
   var q=$("qlook");if(q)q.onclick=function(){openSet("look");draw()};
   var tb=document.getElementById("themebtn");if(tb)tb.addEventListener("click",function(){setTimeout(draw,0)})})();$("qbk").onclick=function(){openSet("bk")};
-$("qupd").onclick=function(){var c=$("updcard");if(c.hidden){say("التحديث التلقائي يشتغل داخل تطبيق الأندرويد فقط");return}openSet("upd")};
+$("qupd").onclick=function(){openUpd(true)};
+/* ===== v4.72: التحديث داخل التطبيق بضغطة وحدة ===== */
+var AIX_VER="https://raw.githubusercontent.com/sajjadmekki-dot/orders-update/main/version.json",UPDJ=null,_updBusy=false;
+function verCmp(a,b){a=String(a||"0").split(".").map(Number);b=String(b||"0").split(".").map(Number);for(var i=0;i<4;i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x>y?1:-1}return 0}
+function updA(){return window.Android&&Android.getUpdateUrl?Android:null}
+function updVc(){var A=updA();try{return A&&A.getVc?Number(A.getVc())||0:0}catch(e){return 0}}
+function updLocalNew(){var A=updA();if(!A||!A.getUpdateHtml)return "";try{var h=A.getUpdateHtml(),m=h&&/var APPV="([\d.]+)"/.exec(h);return m&&verCmp(m[1],APPV)>0?m[1]:""}catch(e){return ""}}
+function updSt(t,c){var e=$("updst");if(!e)return;e.textContent=t;e.className="updst"+(c?" "+c:"")}
+function updBar(p){var b=$("updbar");if(!b)return;if(p==null){b.hidden=true;return}b.hidden=false;$("updbari").style.width=Math.max(3,Math.min(100,p))+"%"}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function updFetchJ(){try{var r=await fetch(AIX_VER+"?t="+Date.now(),{cache:"no-store"});if(r.ok){UPDJ=await r.json();return UPDJ}}catch(e){}return null}
+function updApkUrl(J){var A=updA(),pk="";try{pk=A&&A.getPkg?A.getPkg():""}catch(e){}return /\.test$/.test(pk)?(J.apkTest||J.apk):J.apk}
+function updState(J,deep){J=J||UPDJ;var o={web:false,apk:false};if(!J)return o;o.web=verCmp(J.web,APPV)>0||(deep?!!updLocalNew():false);var vc=updVc();o.apk=!!(updA()&&J.vc&&(vc?Number(J.vc)>vc:!(updA().installApk)&&Number(J.vc)>73));return o}
+function updBadge(){var o=updState();var any=o.web||o.apk;var d=$("lndot");if(d)d.hidden=!any;var q=$("qupd");if(q)q.classList.toggle("hasupd",any);
+  var bn=$("updban");if(bn){bn.hidden=!any;if(any)$("updbant").textContent="نسخة جديدة جاهزة"+(UPDJ&&o.web&&UPDJ.web?" ("+UPDJ.web+")":o.apk&&UPDJ&&UPDJ.vn?" (التطبيق "+UPDJ.vn+")":"")}}
+function openUpd(go){openSet("upd");var A=updA(),vn="";try{vn=A&&A.getVn?A.getVn():""}catch(e){}
+  $("updver").textContent="النسخة الحالية "+APPV+(vn?" · التطبيق "+vn:"");try{if(!$("updlg").innerHTML)$("updlg").innerHTML=$("ttlic").innerHTML.replace(/aixclip/g,"aixclip3")}catch(e){}
+  if(!A){updSt("التحديث داخل التطبيق يشتغل بتطبيق الأندرويد. بالمتصفح سوّي تحديث للصفحة.","warn");return}
+  if(go)updNow()}
+async function updNow(){if(_updBusy)return;var A=updA();if(!A){updSt("التحديث يشتغل داخل تطبيق الأندرويد فقط","warn");return}
+  _updBusy=true;var btn=$("updnow");btn.disabled=true;$("updapk").hidden=true;updBar(null);
+  try{
+    updSt("جاري الفحص…","busy");
+    try{if(A.setUpdateUrl&&!A.getUpdateUrl())A.setUpdateUrl(AIX_RAW)}catch(e){}
+    var J=await updFetchJ(),o=updState(J,true);
+    /* 1) تحديث كامل للتطبيق (APK) إذا متوفر */
+    if(o.apk){updApkOffer(J);if(!o.web){updSt("نسخة تطبيق جديدة متوفرة","ok");return}}
+    /* 2) تحديث البرنامج (يصير بثواني) */
+    var v=updLocalNew();
+    if(!v&&(!J||o.web)){
+      updSt("جاري تنزيل النسخة الجديدة…","busy");updBar(8);
+      try{if(A.checkNow)A.checkNow();else A.setUpdateUrl(A.getUpdateUrl()||AIX_RAW)}catch(e){}
+      for(var i=0;i<30&&!v;i++){await sleep(1000);updBar(8+i*3);v=updLocalNew();
+        var inf="";try{inf=A.getUpdateInfo()||""}catch(e){}
+        if(!v&&i>=4&&/فشل|تعذر|مو ملف/.test(inf)){updBar(null);updSt("⚠️ "+inf+" — تأكد من الإنترنت وجرب مرة ثانية","warn");return}
+        if(!v&&i>=6&&!J&&/محدّث/.test(inf))break}}
+    if(v){updBar(100);updSt("✓ نزلت النسخة "+v+" — جاري التشغيل…","ok");try{sv(KEY,orders)}catch(e){}setTimeout(function(){location.reload()},900);return}
+    updBar(null);
+    if(J&&o.web){updSt("⚠️ ما كمل التنزيل — جرب مرة ثانية بعد شوية","warn");return}
+    if(!o.apk)updSt("✓ عندك آخر نسخة ("+APPV+")","ok")
+  }finally{_updBusy=false;btn.disabled=false;updBadge()}}
+function updApkOffer(J){var A=updA(),box=$("updapk");box.hidden=false;box.innerHTML="";
+  box.appendChild(mk("b",null,"⬆️ نسخة تطبيق جديدة "+(J.vn||"")));
+  if(J.notes)box.appendChild(mk("div","hint",J.notes));
+  var url=updApkUrl(J);
+  if(!A.installApk){box.appendChild(mk("div","hint","هذي آخر مرة تنزّلها بإيدك: انسخ الرابط والصقه بالمتصفح ونصّبها فوق القديمة (بياناتك تبقى). بعدها كل التحديثات تصير من داخل التطبيق."));
+    var c=mk("button","second","نسخ رابط التنزيل");c.onclick=function(){pgCopy(url,"✅ اننسخ الرابط — الصقه بالمتصفح")};box.appendChild(c);return}
+  var b=mk("button","primary","تثبيت التحديث");b.onclick=async function(){
+    if(A.canInstall&&!A.canInstall()){updSt("اسمح لـ AIX909 بـ«تثبيت تطبيقات غير معروفة» وارجع اضغط «تثبيت التحديث» مرة ثانية","warn");try{A.openInstallPerm()}catch(e){}return}
+    b.disabled=true;updSt("جاري تنزيل التطبيق…","busy");updBar(2);try{A.installApk(url)}catch(e){}
+    for(var i=0;i<600;i++){await sleep(500);var st="";try{st=A.apkState()||""}catch(e){}
+      if(/^dl:/.test(st)){var p=parseFloat(st.slice(3));if(!/k$/.test(st))updBar(p);updSt("جاري تنزيل التطبيق… "+(/k$/.test(st)?st.slice(3):Math.round(p)+"%"),"busy")}
+      else if(st==="ready"||st==="installing"){updBar(100);updSt("✓ نزل — اضغط «تحديث» بالنافذة اللي طلعت (بياناتك تبقى)","ok");b.disabled=false;b.textContent="فتح نافذة التثبيت مرة ثانية";b.onclick=function(){try{A.installReady()}catch(e){}};return}
+      else if(/^err:/.test(st)){updBar(null);updSt("⚠️ "+st.slice(4),"warn");b.disabled=false;return}}
+    b.disabled=false};
+  box.appendChild(b)}
+$("updnow").onclick=updNow;
+$("updbanb").onclick=function(){openUpd(true)};
+setTimeout(async function(){await updFetchJ();updBadge()},4000);
+setInterval(async function(){if(document.hidden)return;await updFetchJ();updBadge()},15*60000);
+/* ===== v4.72: لوحة كل الأدوات ===== */
+(function(){
+  var SEC=[["الطلبات",["go:new","go:orders","coqa","qmonth"]],["المتجر",["go:pages","go:goods","go:stock","go:debts"]],["الربط والحساب",["qzj","qacct","qsales","qbk"]],["التطبيق",["qlook","qupd"]]];
+  var DESC={"go:new":"سجّل طلب بثواني","go:orders":"كل طلباتك وحالاتها","coqa":"من ملف زاجل (إكسل)","qmonth":"كل يوم لكل بيج","go:pages":"بيجاتك وأكوادها","go:goods":"الأسعار والجملة","go:stock":"الكميات لكل بيج","go:debts":"اللي لك وعليك","qzj":"إرسال وتحديث مباشر","qacct":"الحساب والمزامنة","qsales":"الأكواد والتفعيل","qbk":"حفظ واسترجاع","qlook":"الثيمات والألوان","qupd":"آخر نسخة بضغطة"};
+  var pool=$("lnpool"),body=$("lnbody"),sh=document.querySelector("#lnm .lnsheet");
+  function key(b){return b.id||("go:"+b.getAttribute("data-go"))}
+  var M={};[].slice.call(pool.querySelectorAll(".qa")).forEach(function(b){var k=key(b);M[k]=b;var lb=b.textContent.trim();
+    [].slice.call(b.childNodes).forEach(function(n){if(n.nodeType===3)n.remove()});b.appendChild(mk("span","ql",lb));b.appendChild(mk("small","qd",DESC[k]||""));
+    var cv=document.createElement("span");cv.className="qcv";cv.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';b.appendChild(cv);b.classList.remove("main")});
+  SEC.forEach(function(x){var w=mk("div","lnsec");w.appendChild(mk("div","lnst",x[0]));var g=mk("div","lngrid");x[1].forEach(function(k){if(M[k])g.appendChild(M[k])});w.appendChild(g);body.appendChild(w)});
+  Object.keys(M).forEach(function(k){if(M[k].parentNode===pool){body.lastChild.querySelector(".lngrid").appendChild(M[k])}});
+  var C={lay:"grid",ist:"soft"};try{var j=JSON.parse(localStorage.getItem("lnch_v1")||"{}");if(j.lay)C.lay=j.lay;if(j.ist)C.ist=j.ist}catch(e){}
+  function ap(){sh.setAttribute("data-lay",C.lay);sh.setAttribute("data-ist",C.ist);
+    document.querySelectorAll("#lnlay button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===C.lay)});
+    document.querySelectorAll("#lnist button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===C.ist)});
+    try{localStorage.setItem("lnch_v1",JSON.stringify(C))}catch(e){}}
+  document.querySelectorAll("#lnlay button").forEach(function(b){b.onclick=function(){C.lay=b.getAttribute("data-v");ap()}});
+  document.querySelectorAll("#lnist button").forEach(function(b){b.onclick=function(){C.ist=b.getAttribute("data-v");ap()}});
+  ap();
+  body.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".qa"))$("lnm").hidden=true},true);
+  $("lnchbtn").onclick=function(){$("lnm").hidden=false;updBadge()};
+  $("lnclose").onclick=function(){$("lnm").hidden=true};
+  $("lnm").addEventListener("click",function(e){if(e.target===$("lnm"))$("lnm").hidden=true});
+})();
 $("setclose").onclick=function(){$("setm").hidden=true};
 $("setm").addEventListener("click",function(e){if(e.target===$("setm"))$("setm").hidden=true});
 
