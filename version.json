@@ -1,8 +1,8 @@
 {
  "web": "4.72",
- "vc": 73,
- "vn": "4.69",
- "apk": "https://github.com/sajjadmekki-dot/orders-update/releases/download/apk/AIX909.apk",
- "apkTest": "https://github.com/sajjadmekki-dot/orders-update/releases/download/apk/AIX909-test.apk",
- "notes": "التحديث صار من داخل التطبيق بضغطة وحدة"
+ "vc": 74,
+ "vn": "4.70",
+ "apk": "https://raw.githubusercontent.com/sajjadmekki-dot/orders-update/main/AIX909.apk",
+ "apkTest": "https://raw.githubusercontent.com/sajjadmekki-dot/orders-update/main/AIX909-test.apk",
+ "notes": "من هذي النسخة: كل التحديثات (حتى تحديثات التطبيق نفسه) تصير من داخل التطبيق بضغطة وحدة"
 }
