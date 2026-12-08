@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="الأوردرات">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>var APPV="4.76";(function(){try{if(window.Android&&Android.getUpdateHtml&&!window.__upd){var h=Android.getUpdateHtml();if(h&&h.length>50000){var m=/var APPV="([\d.]+)"/.exec(h);if(m){var a=m[1].split(".").map(Number),b=APPV.split("."),n=0,i,x,y;for(i=0;i<4;i++){x=a[i]||0;y=Number(b[i])||0;if(x!==y){n=x>y?1:-1;break}}
+<script>var APPV="4.77";(function(){try{if(window.Android&&Android.getUpdateHtml&&!window.__upd){var h=Android.getUpdateHtml();if(h&&h.length>50000){var m=/var APPV="([\d.]+)"/.exec(h);if(m){var a=m[1].split(".").map(Number),b=APPV.split("."),n=0,i,x,y;for(i=0;i<4;i++){x=a[i]||0;y=Number(b[i])||0;if(x!==y){n=x>y?1:-1;break}}
 if(n>0){window.__upd=1;setTimeout(function(){document.open();document.write(h);document.close()},0)}}}}}catch(e){}})();</script>
 <script>(function(){var t="dark";try{t=localStorage.getItem("theme_v1")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
 <style>
@@ -1195,7 +1195,7 @@ body:has(#s-new:not([hidden])) #toast{bottom:calc(168px + env(safe-area-inset-bo
 </div>
 <div id="tierbox"></div>
 <div id="klistbox"></div>
-<div class="hint" style="text-align:center;margin:14px 0 4px">رقم النسخة: 4.76</div>
+<div class="hint" style="text-align:center;margin:14px 0 4px">رقم النسخة: 4.77</div>
 </section>
 
 <section id="s-new" class="tab" hidden>
@@ -2007,7 +2007,9 @@ function impRow(pg,m,r,existing,opt){
   if(!product&&etx&&!cands.length)product=etx;
   var auto=false;
   if(!product&&cands.length>1){var pa=pickAuto(pg,cands,rawP,rawN,price);if(pa){product=pa;auto=true}}
-  if(!product)errs.push("المنتج"+(cands.length?" (أكثر من احتمال: "+cands.join("، ")+")":""));
+  /* v4.77: المنتج مو شرط — نحاول نحدده من بضاعة البيج، وإذا ماكو يدخل الطلب عادي */
+  if(!product){try{var _g=prodGuess([rawP,rawN].join(" "),pg.id,price);if(_g)product=_g}catch(e){}}
+  if(!product&&rawP)product=String(rawP).replace(/\s+/g," ").trim().slice(0,60);
   var cnt=parseFloat(latin(g("qty")))||0,dz=cnt?Math.max(1,Math.round(cnt/12)):1;
   var cost=product&&price?pageCostFor(pg,product,price):null;
   var nocost=!(cost>0);if(nocost)cost=0;
