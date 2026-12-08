@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="الأوردرات">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>var APPV="4.75";(function(){try{if(window.Android&&Android.getUpdateHtml&&!window.__upd){var h=Android.getUpdateHtml();if(h&&h.length>50000){var m=/var APPV="([\d.]+)"/.exec(h);if(m){var a=m[1].split(".").map(Number),b=APPV.split("."),n=0,i,x,y;for(i=0;i<4;i++){x=a[i]||0;y=Number(b[i])||0;if(x!==y){n=x>y?1:-1;break}}
+<script>var APPV="4.76";(function(){try{if(window.Android&&Android.getUpdateHtml&&!window.__upd){var h=Android.getUpdateHtml();if(h&&h.length>50000){var m=/var APPV="([\d.]+)"/.exec(h);if(m){var a=m[1].split(".").map(Number),b=APPV.split("."),n=0,i,x,y;for(i=0;i<4;i++){x=a[i]||0;y=Number(b[i])||0;if(x!==y){n=x>y?1:-1;break}}
 if(n>0){window.__upd=1;setTimeout(function(){document.open();document.write(h);document.close()},0)}}}}}catch(e){}})();</script>
 <script>(function(){var t="dark";try{t=localStorage.getItem("theme_v1")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
 <style>
@@ -1195,7 +1195,7 @@ body:has(#s-new:not([hidden])) #toast{bottom:calc(168px + env(safe-area-inset-bo
 </div>
 <div id="tierbox"></div>
 <div id="klistbox"></div>
-<div class="hint" style="text-align:center;margin:14px 0 4px">رقم النسخة: 4.75</div>
+<div class="hint" style="text-align:center;margin:14px 0 4px">رقم النسخة: 4.76</div>
 </section>
 
 <section id="s-new" class="tab" hidden>
@@ -1224,7 +1224,7 @@ body:has(#s-new:not([hidden])) #toast{bottom:calc(168px + env(safe-area-inset-bo
 <label for="pgsel">البيج</label>
 <select id="pgsel"></select><div id="pgauto" class="hint" style="margin-top:4px">التطبيق يحدد البيج تلقائياً من المنتج — غيّرها إذا تحتاج</div>
 <div id="pghint" class="hint"></div>
-<label for="product">المنتج</label>
+<label for="product">المنتج <small class="hint" style="font-weight:400">(اختياري — يتحدد تلقائياً من بضاعة البيج)</small></label>
 <input id="product" autocomplete="off">
 <div id="pchips" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0"></div>
 <div id="dzbox" style="display:none;margin:6px 0"><label for="dz">عدد الدرازن (يُخصم من المخزن)</label><input id="dz" type="number" inputmode="numeric" min="0" value="1"></div>
@@ -3242,6 +3242,12 @@ function parse2(){
   if(lines.length)say("تمت التعبئة، راجع واضغط إضافة");
 }
 var AM={};
+/* v4.76: المنتج يتحدد تلقائياً من بضاعة البيج — وإذا ماكو يحفظ عادي */
+function prodGuess(text,pid,price){var p=pageById(pid);if(!p||!p.costs)return "";var t=" "+norm(String(text||"")).toLowerCase()+" ",best="",bl=0,bp=false,names={};
+  Object.keys(p.costs).forEach(function(k){var i=k.lastIndexOf("|"),nm=(i>-1?k.slice(0,i):k).trim(),sp=i>-1?Number(k.slice(i+1)):0,n=norm(nm).toLowerCase().trim();if(!nm)return;names[nm]=1;if(n.length<2)return;
+    if(t.indexOf(n)>-1){var pm=!!(sp&&price&&sp===Number(price));if(n.length>bl||(n.length===bl&&pm&&!bp)){best=nm;bl=n.length;bp=pm}}});
+  if(!best){var ks=Object.keys(names);if(ks.length===1)best=ks[0]}
+  return best}
 function norm(s){return (s||"").replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u0640\u064B-\u065F]/g,"").replace(/\u06CC/g,"\u064a").replace(/\u06A9/g,"\u0643").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim()}
 function akey(g,a){return norm(g)+"|"+norm(a)}
 function fixArea(s){
@@ -3269,7 +3275,7 @@ $("aadd").onclick=function(){
 var OFF=null;
 function check(){
   var f={phone:/^07\d{9}$/.test($("phone").value.trim()),gov:!!DB[$("gov").value.trim()],area:inList($("gov").value.trim(),$("area").value.trim()),
-    product:!!$("product").value.trim(),qty:num("qty")>0,price:num("price")>0,cost:true,deliv:$("deliv").value.trim()!==""};
+    product:true,qty:num("qty")>0,price:num("price")>0,cost:true,deliv:$("deliv").value.trim()!==""};
   var names={phone:"رقم الجوال (11 رقم يبدأ بـ 07)",gov:"المحافظة",area:"المنطقة (لازم تطابق قائمة الشركة)",product:"المنتج",qty:"الكمية",price:"سعر البيع",cost:"سعر الجملة",deliv:"كلفة التوصيل"};
   var touched=["phone","gov","area","product","price"].some(function(i){return $(i).value.trim()});
   var bad=[];
@@ -3283,9 +3289,11 @@ function check(){
 }
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="name")window.__an=false;check()});
 $("paste").addEventListener("input",parse2);
+$("paste").addEventListener("input",function(){setTimeout(function(){if($("product").value.trim())return;var g=prodGuess($("paste").value,cur,num("price"));if(g){$("product").value=g;try{lookup()}catch(e){}autoProd=true;check()}},80)});
 
 $("add").onclick=function(){
   var product=$("product").value.trim();
+  if(!product){var _g=prodGuess([$("paste").value,$("notes").value].join(" "),cur,num("price"));if(_g){product=_g;$("product").value=_g;try{lookup()}catch(e){}}}
   var pr=check();if(pr.length){say("لا يمكن الإضافة: "+pr.join("، "));return}
   var c=calc();
   orders.push({pid:cur,status:"reg",ts:Date.now(),day:todayKey(),date:new Date().toLocaleDateString("en-GB"),name:$("name").value.trim(),phone:$("phone").value.trim(),
@@ -3431,7 +3439,7 @@ $("aadd").onclick=function(){
 var OFF=null;
 function check(){
   var f={phone:/^07\d{9}$/.test($("phone").value.trim()),gov:!!DB[$("gov").value.trim()],area:inList($("gov").value.trim(),$("area").value.trim()),
-    product:!!$("product").value.trim(),qty:num("qty")>0,price:num("price")>0,cost:true,deliv:$("deliv").value.trim()!==""};
+    product:true,qty:num("qty")>0,price:num("price")>0,cost:true,deliv:$("deliv").value.trim()!==""};
   var names={phone:"رقم الجوال (11 رقم يبدأ بـ 07)",gov:"المحافظة",area:"المنطقة (لازم تطابق قائمة الشركة)",product:"المنتج",qty:"الكمية",price:"سعر البيع",cost:"سعر الجملة",deliv:"كلفة التوصيل"};
   var touched=["phone","gov","area","product","price"].some(function(i){return $(i).value.trim()});
   var bad=[];
@@ -3448,6 +3456,7 @@ $("paste").addEventListener("input",parse2);
 
 $("add").onclick=function(){
   var product=$("product").value.trim();
+  if(!product){var _g=prodGuess([$("paste").value,$("notes").value].join(" "),cur,num("price"));if(_g){product=_g;$("product").value=_g;try{lookup()}catch(e){}}}
   var pr=check();if(pr.length){say("لا يمكن الإضافة: "+pr.join("، "));return}
   var c=calc();
   var _dp=dupFind(orders,cur,$("phone").value.trim(),product,c.t),_dk=pkey($("phone").value)+"|"+product+"|"+c.t;
@@ -4234,7 +4243,7 @@ $("setm").addEventListener("click",function(e){if(e.target===$("setm"))$("setm")
 
 
 /* ===== محرك المطابقة + السجل الزمني + منع التكرار (v4.35) ===== */
-var DUP_DAYS=4,DUP_HOURS=40;
+var DUP_DAYS=4,DUP_HOURS=10;
 function hlog(o,k,x,t){try{(o.hist=o.hist||[]).push({t:t||Date.now(),k:k,x:x});if(o.hist.length>40)o.hist.shift()}catch(e){}}
 function ordHist(o){var ev=[{t:o.ts||0,x:"تم تسجيل الطلب",k:"reg"}],ks={};
   (o.hist||[]).forEach(function(e){ev.push({t:e.t,x:e.x,k:e.k});ks[e.k]=1});
